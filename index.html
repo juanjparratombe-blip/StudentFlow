@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./css/materia-list.css">
     <link rel="stylesheet" href="./css/sidebar1.css">
     <link rel="stylesheet" href="./css/tareas-list.css">
+    <link rel="stylesheet" href="./css/calendario.css">
 </head>
 
 <body>
@@ -30,7 +31,7 @@
                     <span class="sidebar-nav-icon">🗒️</span>
                     <span>Tareas</span>
                 </a>
-                <a href="#" class="sidebar-nav-link">
+                <a href="#" class="sidebar-nav-link" data-view="calendario">
                     <span class="sidebar-nav-icon">🗓️</span>
                     <span>Calendario</span>
                 </a>
@@ -62,6 +63,7 @@
 
     <script src="./js/Materias-list.js"></script>
     <script src="./js/Tareas-list.js"></script>
+    <script src="./js/Calendario.js"></script>
     <script>
         const componentSlot = document.getElementById("Materias-component-slot");
         const navLinks = document.querySelectorAll(".sidebar-nav-link[data-view]");
@@ -74,6 +76,10 @@
             tareas: {
                 html: "./componentes/tareas-list.html",
                 init: () => initTareasModule(),
+            },
+            calendario: {
+                html: "./componentes/calendario-view.html",
+                init: () => initCalendarioModule(),
             },
         };
 

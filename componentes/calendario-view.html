@@ -1,0 +1,98 @@
+<section class="cal-section">
+    <div class="cal-layout">
+        <!-- Columna principal del calendario -->
+        <div class="cal-main-col">
+            <div class="cal-header">
+                <h1>Calendario</h1>
+                <p>Consulta tus clases, tareas, entregas y actividades organizadas por fecha.</p>
+            </div>
+
+            <div class="cal-toolbar">
+                <div class="cal-nav-group">
+                    <button type="button" id="cal-btn-today" class="cal-btn">Hoy</button>
+                    <button type="button" id="cal-btn-prev" class="cal-btn cal-btn-icon"
+                        aria-label="Anterior">&lt;</button>
+                    <button type="button" id="cal-btn-next" class="cal-btn cal-btn-icon"
+                        aria-label="Siguiente">&gt;</button>
+                    <h2 id="cal-current-label" class="cal-month-title">Agosto 2026</h2>
+                </div>
+
+                <div class="cal-controls-group">
+                    <div class="cal-view-switch" role="group" aria-label="Cambiar vista">
+                        <button type="button" class="cal-switch-btn is-active" data-cal-view="mes">Mes</button>
+                        <button type="button" class="cal-switch-btn" data-cal-view="semana">Semana</button>
+                        <button type="button" class="cal-switch-btn" data-cal-view="dia">Día</button>
+                    </div>
+
+                    <select id="cal-filter-type" class="cal-filter-select" aria-label="Filtrar actividades">
+                        <option value="todos">Filtrar: Todos</option>
+                        <option value="evento">Clases / Eventos</option>
+                        <option value="entrega">Entregas</option>
+                        <option value="bloque_estudio">Bloques de estudio</option>
+                        <option value="recordatorio">Recordatorios</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenedor dinámico (Mes / Semana / Día) -->
+            <div id="cal-board" class="cal-board"></div>
+
+            <!-- Leyenda inferior -->
+            <div class="cal-legend">
+                <span><i class="cal-dot dot-evento"></i> Clases / Eventos</span>
+                <span><i class="cal-dot dot-entrega"></i> Entregas</span>
+                <span><i class="cal-dot dot-bloque_estudio"></i> Bloques de estudio</span>
+                <span><i class="cal-dot dot-recordatorio"></i> Recordatorios</span>
+            </div>
+        </div>
+
+        <!-- Columna lateral derecha -->
+        <aside class="cal-side-col">
+            <!-- Mini calendario -->
+            <div class="cal-side-card">
+                <h3 class="cal-side-title">Mini calendario</h3>
+                <div class="cal-mini-nav">
+                    <button type="button" id="cal-mini-prev" class="cal-mini-arrow"
+                        aria-label="Mes anterior">&lt;</button>
+                    <span id="cal-mini-label">Agosto 2026</span>
+                    <button type="button" id="cal-mini-next" class="cal-mini-arrow"
+                        aria-label="Mes siguiente">&gt;</button>
+                </div>
+                <div class="cal-mini-weekdays">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div id="cal-mini-grid" class="cal-mini-grid"></div>
+            </div>
+
+            <!-- Agenda del día -->
+            <div class="cal-side-card">
+                <div class="cal-agenda-header">
+                    <h3 class="cal-side-title">Agenda del día</h3>
+                    <span id="cal-agenda-date-badge" class="cal-date-badge">-</span>
+                </div>
+                <ul id="cal-agenda-list" class="cal-agenda-list"></ul>
+            </div>
+
+            <!-- Leyenda rápida -->
+            <div class="cal-side-card">
+                <h3 class="cal-side-title">Leyenda rápida</h3>
+                <div class="cal-quick-tips">
+                    <p>📅 Clic en un evento para ver detalles.</p>
+                    <p>➕ Usa "Tareas" para agregar nuevas entregas.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal de detalle de evento -->
+    <div id="cal-detail-modal" class="cal-modal is-hidden" role="dialog" aria-modal="true"
+        aria-labelledby="cal-modal-title">
+        <div class="cal-modal-box">
+            <div class="cal-modal-header">
+                <h3 id="cal-modal-title">Detalle de actividad</h3>
+                <button type="button" id="cal-modal-close" class="cal-modal-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div id="cal-modal-body" class="cal-modal-body"></div>
+        </div>
+    </div>
+</section>
