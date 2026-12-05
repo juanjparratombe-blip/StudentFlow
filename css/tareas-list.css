@@ -1,0 +1,398 @@
+.tareas-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tareas-card {
+    border: 1px solid #d9cdf5;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fcfbff 0%, #ffffff 100%);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.tareas-card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e8defc;
+}
+
+.tareas-card-header h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.08rem;
+}
+
+.tareas-card-body {
+    padding: 16px 18px;
+}
+
+/* Formulario */
+.tareas-form-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.tareas-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tareas-field span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.tareas-field .req {
+    color: #dc2626;
+}
+
+.tareas-field input,
+.tareas-field select {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #d7dce5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+    font-size: 0.92rem;
+}
+
+.tareas-hours-group {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border: 1px solid #d7dce5;
+    border-radius: 10px;
+    background: #ffffff;
+    padding-right: 10px;
+}
+
+.tareas-hours-group input {
+    border: 0;
+    background: transparent;
+}
+
+.tareas-hours-group span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.tareas-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.tareas-btn-primary,
+.tareas-btn-secondary {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tareas-btn-primary {
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: #ffffff;
+}
+
+.tareas-btn-secondary {
+    border: 1px solid #d7dce5;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+/* Grid de dos paneles */
+.tareas-split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.tareas-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tareas-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tareas-badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #6d28d9;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.tareas-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tareas-filter-bar input,
+.tareas-filter-bar select {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #cbd3df;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 0.88rem;
+}
+
+/* Tablas */
+.tareas-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tareas-table th,
+.tareas-table td {
+    padding: 11px 8px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    vertical-align: middle;
+}
+
+.tareas-table th {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.84rem;
+}
+
+.tareas-table td.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 24px 8px;
+}
+
+.col-check {
+    width: 32px;
+}
+
+.tarea-done-row .tarea-title-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.tarea-submeta {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.tarea-materia-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.prio-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.prio-alta {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.prio-media {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.prio-baja {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.prio-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.prio-dot.alta {
+    background: #ef4444;
+}
+
+.prio-dot.media {
+    background: #f59e0b;
+}
+
+.prio-dot.baja {
+    background: #22c55e;
+}
+
+.upcoming-title-wrap {
+    display: flex;
+    align-items: flex-start;
+}
+
+.days-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    line-height: 1.1;
+}
+
+.days-box span {
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.days-box.overdue {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.tareas-row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.tareas-icon-btn {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.tareas-icon-btn.delete {
+    color: #dc2626;
+    border-color: #fca5a5;
+    background: #fff5f5;
+}
+
+/* Pie y paginación */
+.tareas-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.tareas-page-size {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.tareas-page-size select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+}
+
+.tareas-pagination {
+    display: flex;
+    gap: 4px;
+}
+
+.tareas-pagination button {
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid #dbe0e9;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+}
+
+.tareas-pagination button[aria-current="page"] {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.tareas-pagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.tareas-upcoming-footer {
+    text-align: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f5;
+}
+
+.tareas-link-button {
+    border: 0;
+    background: transparent;
+    color: #5b21b6;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+    .tareas-form-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tareas-split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .tareas-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

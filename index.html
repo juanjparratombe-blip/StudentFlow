@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/materia-list.css">
+    <link rel="stylesheet" href="./css/sidebar1.css">
+    <link rel="stylesheet" href="./css/tareas-list.css">
+</head>
+
+<body>
+    <main class="wireframe-shell">
+        <aside class="wireframe-sidebar" aria-label="Barra lateral">
+            <div class="sidebar-brand">
+                <img src="./IMG/logotipo.jpeg" alt="Logo de StudentFlow">
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-nav-link is-active" data-view="materias">
+                    <span class="sidebar-nav-icon">📖</span>
+                    <span>Materias</span>
+                </a>
+                <a href="#" class="sidebar-nav-link" data-view="tareas">
+                    <span class="sidebar-nav-icon">🗒️</span>
+                    <span>Tareas</span>
+                </a>
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🗓️</span>
+                    <span>Calendario</span>
+                </a>
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⏱️</span>
+                    <span>Pomodoro</span>
+                </a>
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Estadísticas</span>
+                </a>
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⚙️</span>
+                    <span>Ajustes</span>
+                </a>
+            </nav>
+        </aside>
+
+        <section class="wireframe-main">
+            <header class="wireframe-header">
+                <h1>StudentFlow</h1>
+            </header>
+
+            <section class="wireframe-content">
+                <div id="Materias-component-slot"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="./js/Materias-list.js"></script>
+    <script src="./js/Tareas-list.js"></script>
+    <script>
+        const componentSlot = document.getElementById("Materias-component-slot");
+        const navLinks = document.querySelectorAll(".sidebar-nav-link[data-view]");
+
+        const views = {
+            materias: {
+                html: "./componentes/materias-list.html",
+                init: () => initMateriasModule(),
+            },
+            tareas: {
+                html: "./componentes/tareas-list.html",
+                init: () => initTareasModule(),
+            },
+        };
+
+        async function loadView(viewName) {
+            const view = views[viewName];
+            if (!view) return;
+
+            navLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.dataset.view === viewName);
+            });
+
+            try {
+                const response = await fetch(view.html);
+                if (!response.ok) throw new Error(`No fue posible cargar ${viewName}.`);
+                componentSlot.innerHTML = await response.text();
+                view.init();
+            } catch (error) {
+                console.error(error);
+                componentSlot.innerHTML = `<p>Error al cargar la sección de ${viewName}.</p>`;
+            }
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                loadView(link.dataset.view);
+            });
+        });
+
+        loadView("materias");
+    </script>
+</body>
+
+</html>

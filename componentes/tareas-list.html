@@ -1,0 +1,159 @@
+<section class="tareas-section">
+    <!-- Formulario de registro / edición -->
+    <div class="tareas-card">
+        <div class="tareas-card-header">
+            <h2 id="tarea-form-title">📋 Nueva tarea</h2>
+        </div>
+
+        <div class="tareas-card-body">
+            <form id="tarea-form">
+                <input type="hidden" id="tarea-id" value="">
+
+                <div class="tareas-form-grid">
+                    <label class="tareas-field">
+                        <span>Título de la tarea <strong class="req">*</strong></span>
+                        <input type="text" id="tarea-titulo" placeholder="Ej: Ensayo sobre IA" required>
+                    </label>
+
+                    <label class="tareas-field">
+                        <span>Materia <strong class="req">*</strong></span>
+                        <select id="tarea-materia" required>
+                            <option value="">Selecciona materia</option>
+                        </select>
+                    </label>
+
+                    <label class="tareas-field">
+                        <span>Fecha de entrega <strong class="req">*</strong></span>
+                        <input type="date" id="tarea-fecha" required>
+                    </label>
+
+                    <label class="tareas-field">
+                        <span>Prioridad</span>
+                        <select id="tarea-prioridad">
+                            <option value="alta">Alta</option>
+                            <option value="media" selected>Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </label>
+
+                    <label class="tareas-field">
+                        <span>Carga estimada</span>
+                        <div class="tareas-hours-group">
+                            <input type="number" id="tarea-horas" min="0.5" step="0.5" placeholder="Ej: 2" value="2">
+                            <span>horas</span>
+                        </div>
+                    </label>
+
+                    <label class="tareas-field">
+                        <span>Estado</span>
+                        <select id="tarea-estado">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="en_progreso">En progreso</option>
+                            <option value="entregada">Completada</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="tareas-form-actions">
+                    <button type="button" id="btn-limpiar-tarea" class="tareas-btn-secondary">Limpiar</button>
+                    <button type="submit" id="btn-guardar-tarea" class="tareas-btn-primary">Agregar tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dos columnas: Tareas pendientes y Próximas entregas -->
+    <div class="tareas-split-grid">
+        <!-- Panel izquierdo: Tareas pendientes -->
+        <div class="tareas-card">
+            <div class="tareas-card-header tareas-panel-header">
+                <div class="tareas-panel-title">
+                    <h2>📝 Tareas pendientes</h2>
+                    <span id="pendientes-count" class="tareas-badge-count">0</span>
+                </div>
+
+                <div class="tareas-filter-bar">
+                    <input type="search" id="tareas-search" placeholder="Buscar tarea...">
+                    <select id="tareas-filter-prioridad" aria-label="Filtrar por prioridad">
+                        <option value="">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tareas-card-body">
+                <div class="table-container">
+                    <table class="tareas-table">
+                        <thead>
+                            <tr>
+                                <th class="col-check"></th>
+                                <th>Tarea</th>
+                                <th>Materia</th>
+                                <th>Fecha</th>
+                                <th>Prioridad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tareas-table-body">
+                            <tr>
+                                <td colspan="6" class="empty">Cargando tareas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tareas-footer">
+                    <label class="tareas-page-size">
+                        Mostrar
+                        <select id="tareas-page-size">
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                        </select>
+                        por página
+                    </label>
+
+                    <nav id="tareas-pagination" class="tareas-pagination" aria-label="Paginación de tareas"></nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho: Próximas entregas -->
+        <div class="tareas-card">
+            <div class="tareas-card-header tareas-panel-header">
+                <div class="tareas-panel-title">
+                    <h2>📅 Próximas entregas</h2>
+                    <span id="proximas-count" class="tareas-badge-count">0</span>
+                </div>
+            </div>
+
+            <div class="tareas-card-body">
+                <div class="table-container">
+                    <table class="tareas-table tareas-upcoming-table">
+                        <thead>
+                            <tr>
+                                <th>Tarea</th>
+                                <th>Materia</th>
+                                <th>Entrega</th>
+                                <th>Días</th>
+                            </tr>
+                        </thead>
+                        <tbody id="proximas-table-body">
+                            <tr>
+                                <td colspan="4" class="empty">Sin entregas próximas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tareas-upcoming-footer">
+                    <button type="button" id="btn-ver-todas" class="tareas-link-button">
+                        Ver todas las entregas &gt;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

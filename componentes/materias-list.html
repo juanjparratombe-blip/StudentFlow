@@ -1,0 +1,131 @@
+<section class="materia-list-section">
+
+    <div class="materia-list-section-header">
+        <div class="materia-list-section-copy">
+            <h1>Materias</h1>
+            <p>Organiza tus asignaturas y asígnales un color.</p>
+        </div>
+
+        <button id="add-materia-button" type="button" class="materia-list-new-button">
+            + Nueva materia
+        </button>
+    </div>
+
+    <!-- Formulario Crear / Modificar -->
+    <div id="materia-form-card" class="materia-list-card">
+        <div class="materia-list-card-header">
+            <h2 id="form-title">Nueva materia</h2>
+        </div>
+
+        <div class="materia-list-card-body">
+            <form id="materia-form">
+                <input type="hidden" id="materia-id" value="">
+
+                <div class="materia-list-row">
+                    <label class="materia-field">
+                        <span>Nombre de la materia</span>
+                        <input type="text" name="nombre" id="nombre" placeholder="Ej: Algoritmos" required />
+                    </label>
+
+                    <label class="materia-field">
+                        <span>Código</span>
+                        <input type="text" name="codigo" id="codigo" placeholder="Ej: ALG-101" required />
+                    </label>
+
+                    <label class="materia-field">
+                        <span>Color identificador</span>
+                        <div class="materia-color-group">
+                            <input type="color" name="color" id="color" value="#7c3aed" />
+                            <input type="text" name="color-texto" id="color-texto" value="#7C3AED" maxlength="7" />
+                        </div>
+                    </label>
+
+                    <div class="materia-list-actions">
+                        <button type="submit" class="materia-save-button">Guardar</button>
+                        <button type="button" id="cancel-materia-button" class="materia-cancel-button">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de Materias (patrón clase13) -->
+    <div class="materia-list-card">
+        <div class="materia-list-card-header">
+            <h2>Listado de materias</h2>
+        </div>
+
+        <div class="materia-list-card-body">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <label for="page-size">
+                        Mostrar
+                        <select id="page-size">
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        registros
+                    </label>
+                </div>
+
+                <label class="search">
+                    <input type="search" id="search-input" placeholder="Buscar materia..." />
+                </label>
+            </div>
+
+            <div class="table-container" role="region" aria-label="Materias" tabindex="0">
+                <table class="data-table">
+                    <colgroup>
+                        <col class="id-column">
+                        <col class="materia-column">
+                        <col class="codigo-column">
+                        <col class="color-column">
+                        <col class="actions-column">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-sort-column="id" aria-sort="none">
+                                <button class="sort-button" type="button" data-sort="id">
+                                    ID
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-column="nombre" aria-sort="ascending">
+                                <button class="sort-button" type="button" data-sort="nombre">
+                                    Materia
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-column="codigo" aria-sort="none">
+                                <button class="sort-button" type="button" data-sort="codigo">
+                                    Código
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col">Color</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                            <td class="empty" colspan="5">Cargando materias...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <p id="table-info" aria-live="polite"></p>
+                <nav id="pagination" class="pagination" aria-label="Paginación de materias"></nav>
+            </div>
+
+            <div class="materia-note-banner">
+                <strong>Importante:</strong> El color seleccionado se usará en todo el sistema para
+                identificar tareas, bloques de estudio y eventos relacionados con esta materia.
+            </div>
+        </div>
+    </div>
+
+</section>
