@@ -1,6 +1,5 @@
 <section class="cal-section">
     <div class="cal-layout">
-        <!-- Columna principal del calendario -->
         <div class="cal-main-col">
             <div class="cal-header">
                 <h1>Calendario</h1>
@@ -34,10 +33,8 @@
                 </div>
             </div>
 
-            <!-- Contenedor dinámico (Mes / Semana / Día) -->
             <div id="cal-board" class="cal-board"></div>
 
-            <!-- Leyenda inferior -->
             <div class="cal-legend">
                 <span><i class="cal-dot dot-evento"></i> Clases / Eventos</span>
                 <span><i class="cal-dot dot-entrega"></i> Entregas</span>
@@ -46,9 +43,7 @@
             </div>
         </div>
 
-        <!-- Columna lateral derecha -->
         <aside class="cal-side-col">
-            <!-- Mini calendario -->
             <div class="cal-side-card">
                 <h3 class="cal-side-title">Mini calendario</h3>
                 <div class="cal-mini-nav">
@@ -64,7 +59,6 @@
                 <div id="cal-mini-grid" class="cal-mini-grid"></div>
             </div>
 
-            <!-- Agenda del día -->
             <div class="cal-side-card">
                 <div class="cal-agenda-header">
                     <h3 class="cal-side-title">Agenda del día</h3>
@@ -73,7 +67,6 @@
                 <ul id="cal-agenda-list" class="cal-agenda-list"></ul>
             </div>
 
-            <!-- Leyenda rápida -->
             <div class="cal-side-card">
                 <h3 class="cal-side-title">Leyenda rápida</h3>
                 <div class="cal-quick-tips">
@@ -84,7 +77,6 @@
         </aside>
     </div>
 
-    <!-- Modal de detalle de evento -->
     <div id="cal-detail-modal" class="cal-modal is-hidden" role="dialog" aria-modal="true"
         aria-labelledby="cal-modal-title">
         <div class="cal-modal-box">
